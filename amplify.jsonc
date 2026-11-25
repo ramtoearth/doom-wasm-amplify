@@ -1,0 +1,13 @@
+{
+  "$schema": "https://amplifygen3.aws/v0.1.0/schema.json",
+  "name": "doom-wasm",
+  "deploy": {
+    "install": "echo 'No package installation required'",
+    "build": "./scripts/verify-release.sh",
+    "output_directory": "dist"
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}
