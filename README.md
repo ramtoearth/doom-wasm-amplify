@@ -16,7 +16,7 @@ and deploy to the default `preview` environment:
 ```sh
 git clone --recurse-submodules <repository-url>
 cd Amplify
-sh ./scripts/build-static-site.sh
+node ./scripts/build-static-site.mjs
 aws amplifygen3 deploy
 ```
 

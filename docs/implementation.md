@@ -21,10 +21,10 @@ array from a local WAD before C starts.
 - `make release` produces optimized `prebuilt/doom.js` and
   `prebuilt/doom.wasm`, then assembles `dist/`.
 - Amplify uploads the tracked `prebuilt/` and `web/` inputs. Its build runs
-  `scripts/build-static-site.sh` to create `dist/` without installing
-  Emscripten.
-- `scripts/verify-release.sh` checks required files, size limits, debug maps,
-  unexpected WADs, and the reviewed Freedoom checksum.
+  `scripts/build-static-site.mjs` to create and verify `dist/` using only
+  Node.js standard modules.
+- The build checks required files, size limits, debug maps, unexpected WADs,
+  and the reviewed Freedoom checksum.
 
 MIDI music is disabled because no Timidity soundfont is packaged. SDL sound
 effects remain enabled.
