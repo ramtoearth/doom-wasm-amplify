@@ -81,7 +81,7 @@ release:
 	$(MAKE) BUILD=release compile
 	mkdir -p $(PREBUILT_DIR)
 	cp $(DIST_DIR)/doom.js $(DIST_DIR)/doom.wasm $(PREBUILT_DIR)/
-	sh ./scripts/build-static-site.sh
+	node ./scripts/build-static-site.mjs
 
 compile: $(DIST_DIR)/doom.js $(DIST_WEB_FILES)
 	@printf '\nBuilt %s mode in %s/\n' "$(BUILD)" "$(DIST_DIR)"
