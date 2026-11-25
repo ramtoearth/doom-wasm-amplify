@@ -48,7 +48,7 @@ function formatBytes(bytes) {
 function selectBundledWad() {
   selectedWad = undefined;
   wadInput.value = "";
-  wadDetails.textContent = "Freedoom Phase 1 0.13.0 · 27.5 MB · included";
+  wadDetails.textContent = "Freedoom Phase 1 included";
   startButton.disabled = gameStarted;
 
   if (!gameStarted) {
@@ -189,7 +189,7 @@ startButton.addEventListener("click", async () => {
     screenMessage.hidden = false;
     screenMessage.querySelector("strong").textContent = "Boot failed";
     screenDetail.textContent =
-      "Check the runtime log, then retry or choose another compatible WAD.";
+      "Reload the page and try again, or choose another compatible WAD.";
   }
 });
 

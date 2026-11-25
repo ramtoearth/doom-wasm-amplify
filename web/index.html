@@ -7,34 +7,20 @@
       name="description"
       content="The Doom C engine running as WebAssembly, hosted by AWS Amplify."
     />
-    <title>Doom C → WebAssembly</title>
+    <title>doom.wasm</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%239e2a2b%22/><text x=%2212%22 y=%2246%22 font-size=%2244%22 fill=%22white%22>D</text></svg>"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22black%22/><text x=%2212%22 y=%2246%22 font-size=%2244%22 fill=%22white%22>D</text></svg>"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div>
-        <p class="project-mark">C → WASM</p>
-        <h1>Doom, running where C was never meant to go.</h1>
-      </div>
-      <p class="project-summary">
-        The Doom engine executes as WebAssembly. Amplify delivers the engine and
-        the freely licensed Freedoom game data to your browser.
-      </p>
-    </header>
-
     <main>
-      <section class="game-station" aria-labelledby="game-heading">
-        <div class="monitor-frame">
-          <div class="monitor-labels" aria-hidden="true">
-            <span>DG-320</span>
-            <span id="frame-status">READY</span>
-          </div>
+      <h1>doom.wasm</h1>
 
-          <div class="screen-bezel">
+      <div class="layout">
+        <section class="game" aria-labelledby="game-heading">
+          <div class="game-screen">
             <canvas
               id="canvas"
               width="640"
@@ -44,71 +30,58 @@
             ></canvas>
             <div id="screen-message" class="screen-message">
               <strong id="game-heading">Ready to play</strong>
-              <span id="screen-detail">
-                Press Start game. Freedoom Phase 1 will load from Amplify.
-              </span>
+              <span id="screen-detail">Press Start game.</span>
             </div>
           </div>
-        </div>
+          <p class="status">Status: <span id="frame-status">READY</span></p>
+        </section>
 
-        <div class="control-deck">
-          <div class="wad-control">
-            <strong>Game data</strong>
-            <p id="wad-details">
-              Freedoom Phase 1 0.13.0 · 27.5 MB · included
+        <aside aria-label="Game controls">
+          <fieldset>
+            <legend>Play</legend>
+            <p class="buttons">
+              <button id="start-game" type="button">Start game</button>
+              <button id="fullscreen" type="button" disabled>Fullscreen</button>
             </p>
+            <p id="wad-details" class="small">
+              Freedoom Phase 1 0.13.0 included
+            </p>
+
             <details class="custom-wad">
-              <summary>Use your own Doom-compatible WAD</summary>
-              <label for="wad-file">Choose a local WAD</label>
+              <summary>Use another WAD</summary>
+              <label for="wad-file">Local WAD file:</label>
               <input id="wad-file" type="file" accept=".wad,.WAD" />
-              <button id="reset-wad" class="text-button" type="button">
-                Use bundled Freedoom
-              </button>
+              <button id="reset-wad" type="button">Use Freedoom</button>
             </details>
-          </div>
+          </fieldset>
 
-          <div class="actions">
-            <button id="start-game" type="button">Start game</button>
-            <button id="fullscreen" type="button" disabled>Fullscreen</button>
-          </div>
-        </div>
-      </section>
+          <fieldset>
+            <legend>Controls</legend>
+            <table class="controls">
+              <tbody>
+                <tr><th scope="row">Move</th><td>Arrow keys</td></tr>
+                <tr><th scope="row">Fire</th><td>Control</td></tr>
+                <tr><th scope="row">Use</th><td>Space</td></tr>
+                <tr><th scope="row">Run</th><td>Shift</td></tr>
+                <tr><th scope="row">Menu</th><td>Escape</td></tr>
+              </tbody>
+            </table>
+          </fieldset>
+        </aside>
+      </div>
 
-      <aside class="field-manual" aria-label="Implementation notes and controls">
-        <section>
-          <h2>What happens when you press Start</h2>
-          <ol>
-            <li>Amplify serves the WAD from the same CDN as the page.</li>
-            <li>JavaScript streams it into a byte array.</li>
-            <li>JavaScript writes the bytes to <code>/game.wad</code>.</li>
-            <li>C opens that path and begins Doom’s main loop.</li>
-          </ol>
-        </section>
-
-        <section>
-          <h2>Controls</h2>
-          <dl class="controls-list">
-            <div><dt>Move</dt><dd>Arrow keys</dd></div>
-            <div><dt>Fire</dt><dd>Control</dd></div>
-            <div><dt>Use</dt><dd>Space</dd></div>
-            <div><dt>Run</dt><dd>Shift</dd></div>
-            <div><dt>Menu</dt><dd>Escape</dd></div>
-          </dl>
-        </section>
-
-        <section class="runtime-log-section">
-          <h2>Runtime log</h2>
-          <pre id="runtime-log" aria-live="polite">Ready. Press Start game.</pre>
-        </section>
-      </aside>
+      <pre id="runtime-log" hidden>Ready. Press Start game.</pre>
     </main>
 
     <footer>
       <p>
-        Doom engine source: GPL-2.0. Game data:
-        <a href="./licenses/freedoom.txt">Freedoom BSD 3-Clause license</a> and
-        <a href="./licenses/freedoom-credits.txt">project credits</a>.
-        No proprietary Doom game data is included.
+        Doom engine: <a href="https://github.com/ozkl/doomgeneric">GPL-2.0</a>
+        · Game data: <a href="./licenses/freedoom.txt">BSD 3-Clause</a>
+        · <a href="./licenses/freedoom-credits.txt">Credits</a>
+      </p>
+      <p>
+        <a href="https://www.instagram.com/ramtoearth/" rel="me noopener noreferrer">Ramses Mata</a>
+        · Developer Advocate @ AWS
       </p>
     </footer>
 
