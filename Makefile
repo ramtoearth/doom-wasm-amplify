@@ -10,6 +10,7 @@ BUILD ?= debug
 ENGINE_DIR := vendor/doomgeneric/doomgeneric
 BUILD_DIR = build/$(BUILD)
 DIST_DIR := dist
+PREBUILT_DIR := prebuilt
 
 ENGINE_SOURCE_NAMES := \
 	dummy.c am_map.c doomdef.c doomstat.c dstrings.c d_event.c d_items.c \
@@ -78,6 +79,9 @@ debug:
 release:
 	rm -f $(DIST_DIR)/doom.js $(DIST_DIR)/doom.wasm $(DIST_DIR)/doom.wasm.map
 	$(MAKE) BUILD=release compile
+	mkdir -p $(PREBUILT_DIR)
+	cp $(DIST_DIR)/doom.js $(DIST_DIR)/doom.wasm $(PREBUILT_DIR)/
+	sh ./scripts/build-static-site.sh
 
 compile: $(DIST_DIR)/doom.js $(DIST_WEB_FILES)
 	@printf '\nBuilt %s mode in %s/\n' "$(BUILD)" "$(DIST_DIR)"

@@ -3,7 +3,7 @@
   "name": "doom-wasm",
   "deploy": {
     "install": "echo 'No package installation required'",
-    "build": "sh ./scripts/verify-release.sh",
+    "build": "sh ./scripts/build-static-site.sh",
     "output_directory": "dist"
   },
   "env": {

@@ -18,7 +18,7 @@ for file in $required_files; do
   path="dist/$file"
   if [ ! -f "$path" ]; then
     echo "Missing release artifact: $path" >&2
-    echo "Run 'make release' locally and commit the resulting dist files." >&2
+    echo "Run 'make release' locally and commit the prebuilt engine files." >&2
     exit 1
   fi
 done
@@ -36,7 +36,20 @@ if [ -n "$unexpected_wads" ]; then
   exit 1
 fi
 
-actual_freedoom_sha256=$(shasum -a 256 dist/assets/freedoom1.wad | awk '{print $1}')
+sha256_file() {
+  file="$1"
+
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$file" | awk '{print $1}'
+  elif command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$file" | awk '{print $1}'
+  else
+    echo "No SHA-256 command is available." >&2
+    exit 1
+  fi
+}
+
+actual_freedoom_sha256=$(sha256_file dist/assets/freedoom1.wad)
 if [ "$actual_freedoom_sha256" != "$expected_freedoom_sha256" ]; then
   echo "Freedoom WAD checksum does not match the reviewed 0.13.0 asset." >&2
   echo "Expected: $expected_freedoom_sha256" >&2

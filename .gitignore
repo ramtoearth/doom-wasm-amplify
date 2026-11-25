@@ -1,14 +1,13 @@
-# Intermediate C objects and debug source maps are local build artifacts.
+# Intermediate objects and assembled deployment output are generated locally.
 /build/
-/dist/*.map
+/dist/
 
 # Other Doom game data may be commercially licensed.
 *.wad
 *.WAD
 
-# Freedoom Phase 1 is a reviewed BSD-licensed release asset.
+# Freedoom Phase 1 is a reviewed BSD-licensed source asset.
 !web/assets/freedoom1.wad
-!dist/assets/freedoom1.wad
 
 # Local environment and editor files
 .env
