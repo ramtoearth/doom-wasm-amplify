@@ -72,10 +72,11 @@ DIST_WEB_FILES := $(patsubst web/%,$(DIST_DIR)/%,$(WEB_FILES))
 all: debug
 
 debug:
+	rm -f $(DIST_DIR)/doom.js $(DIST_DIR)/doom.wasm $(DIST_DIR)/doom.wasm.map
 	$(MAKE) BUILD=debug compile
 
 release:
-	rm -f $(DIST_DIR)/doom.wasm.map
+	rm -f $(DIST_DIR)/doom.js $(DIST_DIR)/doom.wasm $(DIST_DIR)/doom.wasm.map
 	$(MAKE) BUILD=release compile
 
 compile: $(DIST_DIR)/doom.js $(DIST_WEB_FILES)
