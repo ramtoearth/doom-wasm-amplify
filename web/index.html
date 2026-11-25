@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The Doom C engine running as WebAssembly, hosted by AWS Amplify."
+    />
+    <title>Doom C → WebAssembly</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%239e2a2b%22/><text x=%2212%22 y=%2246%22 font-size=%2244%22 fill=%22white%22>D</text></svg>"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="project-mark">C → WASM</p>
+        <h1>Doom, running where C was never meant to go.</h1>
+      </div>
+      <p class="project-summary">
+        The Doom engine executes as WebAssembly. Amplify delivers the engine and
+        the freely licensed Freedoom game data to your browser.
+      </p>
+    </header>
+
+    <main>
+      <section class="game-station" aria-labelledby="game-heading">
+        <div class="monitor-frame">
+          <div class="monitor-labels" aria-hidden="true">
+            <span>DG-320</span>
+            <span id="frame-status">READY</span>
+          </div>
+
+          <div class="screen-bezel">
+            <canvas
+              id="canvas"
+              width="640"
+              height="400"
+              tabindex="0"
+              aria-label="Doom game screen"
+            ></canvas>
+            <div id="screen-message" class="screen-message">
+              <strong id="game-heading">Ready to play</strong>
+              <span id="screen-detail">
+                Press Start game. Freedoom Phase 1 will load from Amplify.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-deck">
+          <div class="wad-control">
+            <strong>Game data</strong>
+            <p id="wad-details">
+              Freedoom Phase 1 0.13.0 · 27.5 MB · included
+            </p>
+            <details class="custom-wad">
+              <summary>Use your own Doom-compatible WAD</summary>
+              <label for="wad-file">Choose a local WAD</label>
+              <input id="wad-file" type="file" accept=".wad,.WAD" />
+              <button id="reset-wad" class="text-button" type="button">
+                Use bundled Freedoom
+              </button>
+            </details>
+          </div>
+
+          <div class="actions">
+            <button id="start-game" type="button">Start game</button>
+            <button id="fullscreen" type="button" disabled>Fullscreen</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="field-manual" aria-label="Implementation notes and controls">
+        <section>
+          <h2>What happens when you press Start</h2>
+          <ol>
+            <li>Amplify serves the WAD from the same CDN as the page.</li>
+            <li>JavaScript streams it into a byte array.</li>
+            <li>JavaScript writes the bytes to <code>/game.wad</code>.</li>
+            <li>C opens that path and begins Doom’s main loop.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Controls</h2>
+          <dl class="controls-list">
+            <div><dt>Move</dt><dd>Arrow keys</dd></div>
+            <div><dt>Fire</dt><dd>Control</dd></div>
+            <div><dt>Use</dt><dd>Space</dd></div>
+            <div><dt>Run</dt><dd>Shift</dd></div>
+            <div><dt>Menu</dt><dd>Escape</dd></div>
+          </dl>
+        </section>
+
+        <section class="runtime-log-section">
+          <h2>Runtime log</h2>
+          <pre id="runtime-log" aria-live="polite">Ready. Press Start game.</pre>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <p>
+        Doom engine source: GPL-2.0. Game data:
+        <a href="./licenses/freedoom.txt">Freedoom BSD 3-Clause license</a> and
+        <a href="./licenses/freedoom-credits.txt">project credits</a>.
+        No proprietary Doom game data is included.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
