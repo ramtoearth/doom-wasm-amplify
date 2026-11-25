@@ -2,6 +2,7 @@
 
 A playable Doom-compatible game compiled from C to WebAssembly and delivered as
 a static AWS Amplify app.
+
 ## Deploy
 
 Prerequisites:
@@ -9,13 +10,13 @@ Prerequisites:
 - AWS CLI v2 with `aws amplifygen3 help` available
 - AWS credentials for the project’s selected Region
 
-Clone the repository with its C engine submodule, verify the committed release,
+Clone the repository with its C engine submodule, assemble the static output,
 and deploy to the default `preview` environment:
 
 ```sh
 git clone --recurse-submodules <repository-url>
 cd Amplify
-./scripts/verify-release.sh
+sh ./scripts/build-static-site.sh
 aws amplifygen3 deploy
 ```
 
@@ -38,15 +39,15 @@ Open <http://127.0.0.1:8080> and press **Start game**.
 
 ## Rebuild the WebAssembly release
 
-Install Emscripten, then regenerate and verify the committed files in `dist/`:
+Install Emscripten, then regenerate the tracked engine artifacts and assemble
+`dist/`:
 
 ```sh
 brew install emscripten
 make release
-./scripts/verify-release.sh
 ```
 
-Commit changes in `dist/` together with their source changes.
+Commit changes in `prebuilt/` together with their C source changes.
 
 ## Clean up AWS resources
 

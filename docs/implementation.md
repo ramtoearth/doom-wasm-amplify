@@ -18,9 +18,11 @@ array from a local WAD before C starts.
 ## Build and release
 
 - `make debug` includes assertions and source maps.
-- `make release` produces optimized static files in `dist/`.
-- Amplify verifies committed release files instead of installing Emscripten in
-  every cloud build.
+- `make release` produces optimized `prebuilt/doom.js` and
+  `prebuilt/doom.wasm`, then assembles `dist/`.
+- Amplify uploads the tracked `prebuilt/` and `web/` inputs. Its build runs
+  `scripts/build-static-site.sh` to create `dist/` without installing
+  Emscripten.
 - `scripts/verify-release.sh` checks required files, size limits, debug maps,
   unexpected WADs, and the reviewed Freedoom checksum.
 
